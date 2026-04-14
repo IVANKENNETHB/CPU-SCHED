@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPU Scheduling Algorithms</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>CPU Scheduling Algorithms</h1>
+     
+
+    <div class="container">
+      <div class="tabs" id="tabs">
+        <button class="tab active" onclick="switchAlgo('fcfs', this)">
+          FCFS
+        </button>
+        <button class="tab" onclick="switchAlgo('sjf', this)">SJF</button>
+        <button class="tab" onclick="switchAlgo('srtf', this)">SRTF</button>
+        <button class="tab" onclick="switchAlgo('rr', this)">
+          Round Robin
+        </button>
+        <button class="tab" onclick="switchAlgo('priority', this)">
+          Priority
+        </button>
+      </div>
+
+      <div class="desc-box" id="desc-box"></div>
+
+      <div class="card">
+        <div class="section-label">Processes</div>
+        <table class="ptable">
+          <thead>
+            <tr>
+              <th style="width: 90px">Process</th>
+              <th>Arrival time</th>
+              <th>Burst time</th>
+              <th id="ph" style="display: none">Priority</th>
+              <th style="width: 48px"></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" onclick="addProc()">+ Add process</button>
+        <button class="btn run" onclick="runAlgo()">▶ Run</button>
+        <button class="btn" onclick="resetAll()">Reset</button>
+
+        <span id="qwrap" style="display: none; margin-left: 4px">
+          <span class="qrow">
+            <label>Quantum:</label>
+            <input type="number" id="q" value="2" min="1" max="20" />
+          </span>
+        </span>
+      </div>
+
+      <div id="results">
+        <div class="card">
+          <div class="section-label">Gantt chart</div>
+          <div class="gantt-scroll">
+            <div class="gantt-track" id="gtrack"></div>
+            <div class="gantt-ruler" id="gruler"></div>
+          </div>
+        </div>
+
+        <div class="metrics" id="metrics"></div>
+
+        <div class="card">
+          <div class="section-label">Per-process details</div>
+          <div class="rtable-wrap">
+            <table class="rtable">
+              <thead>
+                <tr>
+                  <th>Process</th>
+                  <th>Arrival</th>
+                  <th>Burst</th>
+                  <th>Priority</th>
+                  <th>Finish</th>
+                  <th>Turnaround</th>
+                  <th>Waiting</th>
+                  <th>Response</th>
+                </tr>
+              </thead>
+              <tbody id="rtbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
